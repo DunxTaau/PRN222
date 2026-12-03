@@ -1,0 +1,60 @@
+@model PRN222_EWMS_Web.ViewModels.Admin.AccountDetailsViewModel
+@{
+    ViewData["Title"] = "Chi tiết tài khoản";
+}
+
+<div class="workspace-heading">
+    <div>
+        <p class="eyebrow">QUẢN TRỊ / TÀI KHOẢN</p>
+        <h1>Chi tiết tài khoản</h1>
+        <p class="muted">Thông tin hồ sơ, vai trò và trạng thái tài khoản.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="workspace-button" asp-controller="AccountList" asp-action="Edit" asp-route-id="@Model.UserId" asp-route-search="@Model.ReturnFilter.Search" asp-route-roleId="@Model.ReturnFilter.RoleId" asp-route-status="@Model.ReturnFilter.Status" asp-route-warehouseId="@Model.ReturnFilter.WarehouseId" asp-route-page="@Model.ReturnFilter.Page">
+            <i class="bi bi-pencil" aria-hidden="true"></i> Chỉnh sửa
+        </a>
+        <a class="workspace-link" asp-controller="AccountList" asp-action="Index" asp-route-search="@Model.ReturnFilter.Search" asp-route-roleId="@Model.ReturnFilter.RoleId" asp-route-status="@Model.ReturnFilter.Status" asp-route-warehouseId="@Model.ReturnFilter.WarehouseId" asp-route-page="@Model.ReturnFilter.Page">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Quay lại
+        </a>
+    </div>
+</div>
+
+<section class="workspace-card" aria-label="Thông tin tài khoản">
+    <dl class="account-details-grid">
+        <div class="account-detail-item">
+            <dt>Họ và tên</dt>
+            <dd class="account-detail-value fw-semibold">@Model.FullName</dd>
+        </div>
+        <div class="account-detail-item">
+            <dt>Email</dt>
+            <dd class="account-detail-value">@(string.IsNullOrWhiteSpace(Model.Email) ? "Chưa cung cấp" : Model.Email)</dd>
+        </div>
+        <div class="account-detail-item">
+            <dt>Số điện thoại</dt>
+            <dd class="account-detail-value">@(string.IsNullOrWhiteSpace(Model.Phone) ? "Chưa cung cấp" : Model.Phone)</dd>
+        </div>
+        <div class="account-detail-item">
+            <dt>Vai trò</dt>
+            <dd class="account-detail-value">
+                <span class="role-badge">@Model.RoleName</span>
+            </dd>
+        </div>
+        <div class="account-detail-item">
+            <dt>Trạng thái</dt>
+            <dd class="account-detail-value">
+                <span class="badge rounded-pill @Model.StatusClass">@Model.StatusLabel</span>
+            </dd>
+        </div>
+        <div class="account-detail-item">
+            <dt>Kho làm việc</dt>
+            <dd class="account-detail-value">@Model.WarehouseDisplay</dd>
+        </div>
+        <div class="account-detail-item">
+            <dt>Ngày tạo</dt>
+            <dd class="account-detail-value">@Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        </div>
+        <div class="account-detail-item">
+            <!-- Ô trống giữ thăng bằng lưới 2x4 chuẩn -->
+        </div>
+    </dl>
+</section>
